@@ -46,6 +46,19 @@
       "groupName": "GitHub Actions"
     },
     {
+      "description": "Cargo tools in taiki-e/install-action inputs: the github-actions manager reads them as ranges and breaks a version followed by an expression, so only the exact-version regex manager below updates them.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "uses-with"
+      ],
+      "matchDatasources": [
+        "crate"
+      ],
+      "enabled": false
+    },
+    {
       "description": "The config validator image in check.yml: ghcr.io gives its releases no date, so under the release age it never updates. It runs only the validator, read-only, so it updates without a date, once a week in its own pull request.",
       "matchPackageNames": [
         "ghcr.io/renovatebot/renovate"
@@ -169,7 +182,7 @@
         "/\\.md$/"
       ],
       "matchStrings": [
-        "(?:tools?:\\s*|TOOLS:\\s*|,|cargo install --locked )(?<depName>cargo-[a-z0-9-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+        "(?:tools?:\\s*|TOOLS:\\s*|,|cargo install --locked )(?<depName>cargo-[a-z0-9-]+|sccache)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ],
       "datasourceTemplate": "crate",
       "versioningTemplate": "semver"
