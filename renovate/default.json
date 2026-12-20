@@ -46,6 +46,19 @@
       "groupName": "GitHub Actions"
     },
     {
+      "description": "Cargo tools in an install-action tool input are the custom cargo-tools manager's, which also moves the cache keys keyed by their version; the github-actions manager reads a version followed by an expression, such as cargo-xwin@0.24.2${{ ... }}, as part of the expression and breaks the line.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "uses-with"
+      ],
+      "matchPackageNames": [
+        "/^cargo-/"
+      ],
+      "enabled": false
+    },
+    {
       "description": "The config validator image in check.yml: ghcr.io gives its releases no date, so under the release age it never updates. It runs only the validator, read-only, so it updates without a date, once a week in its own pull request.",
       "matchPackageNames": [
         "ghcr.io/renovatebot/renovate"
