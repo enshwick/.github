@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset of the enshwick repositories, extended as github>enshwick/.github//renovate/default.",
+  "description": "Shared Renovate preset of the enshwick repositories, extended as github>enshwick/.github//renovate/default. Off since 1.0, the last release: nobody merges updates once development has ended.",
+  "enabled": false,
   "extends": [
     "config:best-practices",
     ":semanticCommits"
